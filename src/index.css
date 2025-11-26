@@ -1,0 +1,122 @@
+/* index.css - global reset + simple Spotify-like aesthetic */
+:root{
+  --bg:#121212;
+  --card:#1e1e1e;
+  --muted:#b3b3b3;
+  --accent:#1db954;
+  --text:#ffffff;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%; margin:0; font-family: Inter, Roboto, Arial, sans-serif; background:var(--bg); color:var(--text);}
+
+.app {
+  display:flex;
+  min-height:100vh;
+  gap:24px;
+  padding:24px;
+}
+
+/* Sidebar (left) - simple library */
+.sidebar{
+  width:280px;
+  background:var(--card);
+  border-radius:12px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+/* Main content */
+.main {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+/* Song list */
+.song-list {
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:8px;
+}
+
+.song-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px;
+  background:rgba(255,255,255,0.02);
+  border-radius:8px;
+  transition: background .15s;
+}
+.song-item:hover { background: rgba(255,255,255,0.04); cursor:pointer; }
+
+.song-meta { flex:1; display:flex; flex-direction:column; }
+.song-title { font-weight:600; font-size:14px; }
+.song-sub { color:var(--muted); font-size:12px; margin-top:4px; }
+
+/* Player card */
+.player {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+  padding:14px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+.player-controls { display:flex; align-items:center; gap:8px; }
+.play-btn {
+  width:44px; height:44px; border-radius:50%;
+  background:var(--accent); border:none; color:#000; font-weight:700;
+  display:flex;align-items:center;justify-content:center; cursor:pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+/* progress */
+.progress {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.progress input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width:100%;
+  height:6px;
+  background: rgba(255,255,255,0.08);
+  border-radius:6px;
+  outline:none;
+}
+.progress input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  width:14px;height:14px;border-radius:50%; background:var(--accent); cursor:pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* upload card */
+.upload-card {
+  padding:12px;
+  background:var(--card);
+  border-radius:10px;
+}
+.upload-card input, .upload-card button {
+  width:100%;
+  padding:8px;
+  margin-top:8px;
+  border-radius:6px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:transparent;
+  color:var(--text);
+}
+.small-btn{
+  padding:8px 12px;
+  background:var(--accent); border:none; color:#000; border-radius:8px; cursor:pointer;
+  margin-top:8px;
+}
